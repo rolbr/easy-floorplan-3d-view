@@ -74,6 +74,31 @@ north_marker: # optional
   length: 4
 ```
 
+### Detailed Furniture Models
+
+**Easy Floorplan - 3D View** (`View`) contains a copy of Easy Floorplan's furniture catalog (`Catalog`).
+
+Enable **3D furniture** in the original **Easy Floorplan card** (`Source`).
+
+For each furniture item, `View` selects its symbol in this order:
+1. `Source`'s custom `symbols`
+2. The matching symbol from `Catalog`, if no custom symbol overrides it
+
+`View` renders the selected symbol's valid version-1 `model3d` parts. Missing or invalid models retain `View`'s simple fallback shapes, including when a custom symbol overrides a catalog symbol. Disabling **3D furniture** also uses these fallback shapes.
+
+**Notes**
+- Boxes, cylinders, convex extrusions, repeated parts and glass are supported
+- Footprint, angle, `height3d`, per-piece `elevation.from` (including zero), and symbol mounting defaults follow `Source`
+- `Catalog` is a snapshot of Easy Floorplan at commit [db6c68c](https://github.com/nicosandller/easy-floorplan/commit/db6c68c5bd8d459d81179665c99c4ec57993ed3c); new built-in models require a catalog update or a custom symbol in `Source`
+- `elevation.to` does not set the height of a furniture model
+- Furniture models are cut following `Source`'s `wallHeight`, or `furnitureSectionHeight` when `furnitureSeparateSection` is enabled; `View`'s Cut-away slider controls walls independently
+- Source changes are picked up when the source is reloaded; `Source`'s 2D/3D view selection does not disable this dedicated 3D viewer
+
+**Developer reference**
+
+The catalog ([`src/config/furniture-symbols.json`](src/config/furniture-symbols.json)) and model validator ([`src/lib/symbol-model.ts`](src/lib/symbol-model.ts)) are derived from [Easy Floorplan](https://github.com/nicosandller/easy-floorplan).
+See [its MIT license](docs/easy-floorplan-license.txt).
+
 ## Room for improvement
 - fix existing features to use Easy Floorplan config values instead of own values
 - extend supported Easy Floorplan feature set
